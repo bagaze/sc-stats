@@ -1,4 +1,5 @@
 export const USERLIST_IDS: { [key: string]: number } = {
+  2026: 4241961,
   2025: 3997285,
   2024: 3710312,
   2023: 3372745,
