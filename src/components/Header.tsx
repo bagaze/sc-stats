@@ -5,7 +5,7 @@ import {
   Burger,
   Group,
 } from "@mantine/core";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import FilmIcon from "../img/film.svg?react";
 
 function Header({ navbarOpened, setNavbarOpened }: Props) {

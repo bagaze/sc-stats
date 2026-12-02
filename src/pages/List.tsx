@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { Stack, Title, Text } from "@mantine/core";
 import { USERLIST_IDS } from "../config/consts";
 import ListContent from "../components/ListContent";

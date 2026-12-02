@@ -1,5 +1,5 @@
 import { Stack, Navbar as MTNavbar, Text, Button, Center } from "@mantine/core";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { USERLIST_IDS } from "../config/consts";
 
 function Navbar({ navbarOpened, setNavbarOpened }: Props) {

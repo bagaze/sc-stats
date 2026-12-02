@@ -5,7 +5,7 @@ import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import Index from "./pages/Index";
 import List from "./pages/List";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router";
 
 function App() {
   const [navbarOpened, setNavbarOpened] = useState(false);
