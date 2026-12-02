@@ -12,22 +12,26 @@ function App() {
 
   return (
     <AppShell
-      navbarOffsetBreakpoint="sm"
-      fixed
-      navbar={
-        <Navbar navbarOpened={navbarOpened} setNavbarOpened={setNavbarOpened} />
-      }
-      footer={<Footer />}
-      header={
-        <Header navbarOpened={navbarOpened} setNavbarOpened={setNavbarOpened} />
-      }
+      header={{ height: 70 }}
+      navbar={{
+        width: { sm: 200, lg: 300 },
+        breakpoint: "sm",
+        collapsed: { mobile: !navbarOpened },
+      }}
+      footer={{ height: 60 }}
+      padding="md"
     >
-      <Routes>
-        <Route path="/" element={<Index />} />
-        <Route path="list">
-          <Route path=":year" element={<List />} />
-        </Route>
-      </Routes>
+      <Header navbarOpened={navbarOpened} setNavbarOpened={setNavbarOpened} />
+      <Navbar setNavbarOpened={setNavbarOpened} />
+      <AppShell.Main>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="list">
+            <Route path=":year" element={<List />} />
+          </Route>
+        </Routes>
+      </AppShell.Main>
+      <Footer />
     </AppShell>
   );
 }

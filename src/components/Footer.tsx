@@ -1,10 +1,10 @@
-import { Center, Footer as MTFooter } from "@mantine/core";
+import { AppShell, Center } from "@mantine/core";
 
 function Footer() {
   return (
-    <MTFooter height={60} p="md">
+    <AppShell.Footer p="md">
       <Center style={{ width: "100%" }}>©BaGaze</Center>
-    </MTFooter>
+    </AppShell.Footer>
   );
 }
 

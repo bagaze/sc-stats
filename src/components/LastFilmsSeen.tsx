@@ -6,15 +6,15 @@ import StarRating from "./StarRating";
 export default function LastFilmsSeen({ data }: Props) {
   if (!data) {
     return (
-      <Stack spacing="md">
+      <Stack gap="md">
         <Title order={1}>Erreur</Title>
         <Text>Liste vide</Text>
       </Stack>
     );
   } else {
     const rows = data.userList.productsList.items.map((el) => (
-      <tr key={el.product.id}>
-        <td>
+      <Table.Tr key={el.product.id}>
+        <Table.Td>
           <a
             className="movie-title"
             href={`https://www.senscritique.com/${el.product.url}`}
@@ -23,29 +23,29 @@ export default function LastFilmsSeen({ data }: Props) {
           >
             {el.product.title}
           </a>
-        </td>
-        <td>
+        </Table.Td>
+        <Table.Td>
           <StarRating rating={el.product.otherUserInfos.rating} />
-        </td>
-        <td>
+        </Table.Td>
+        <Table.Td>
           <DateDone data={el.product.otherUserInfos.dateDone} />
-        </td>
-        <td>{el.annotation}</td>
-      </tr>
+        </Table.Td>
+        <Table.Td>{el.annotation}</Table.Td>
+      </Table.Tr>
     ));
     return (
       <>
         <Title order={3}>Liste complète</Title>
         <Table>
-          <thead>
-            <tr>
-              <th>Titre</th>
-              <th>Note</th>
-              <th>Vu le</th>
-              <th>Salle</th>
-            </tr>
-          </thead>
-          <tbody>{rows}</tbody>
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>Titre</Table.Th>
+              <Table.Th>Note</Table.Th>
+              <Table.Th>Vu le</Table.Th>
+              <Table.Th>Salle</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>{rows}</Table.Tbody>
         </Table>
       </>
     );

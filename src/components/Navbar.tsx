@@ -1,8 +1,8 @@
-import { Stack, Navbar as MTNavbar, Text, Button, Center } from "@mantine/core";
+import { AppShell, Stack, Text, Button, Center } from "@mantine/core";
 import { Link } from "react-router";
 import { USERLIST_IDS } from "../config/consts";
 
-function Navbar({ navbarOpened, setNavbarOpened }: Props) {
+function Navbar({ setNavbarOpened }: Props) {
   const renderListLinks = Object.keys(USERLIST_IDS)
     .sort()
     .reverse()
@@ -19,25 +19,19 @@ function Navbar({ navbarOpened, setNavbarOpened }: Props) {
     ));
 
   return (
-    <MTNavbar
-      p="md"
-      hiddenBreakpoint="sm"
-      hidden={!navbarOpened}
-      width={{ sm: 200, lg: 300 }}
-    >
-      <Stack spacing="xs">
+    <AppShell.Navbar p="md">
+      <Stack gap="xs">
         <Center>
-          <Text weight="bold">Vu au cinéma en ...</Text>
+          <Text fw="bold">Vu au cinéma en ...</Text>
         </Center>
         {renderListLinks}
       </Stack>
-    </MTNavbar>
+    </AppShell.Navbar>
   );
 }
 
 export default Navbar;
 
 interface Props {
-  navbarOpened: boolean;
   setNavbarOpened: (value: React.SetStateAction<boolean>) => void;
 }

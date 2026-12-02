@@ -1,9 +1,11 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import "@mantine/core/styles.css";
 import "./main.css";
 import App from "./App";
 import { BrowserRouter } from "react-router";
 import { ApolloClient, InMemoryCache, ApolloProvider } from "@apollo/client";
+import { MantineProvider } from "@mantine/core";
 
 const client = new ApolloClient({
   uri: "https://apollo.senscritique.com",
@@ -15,10 +17,12 @@ const root = ReactDOM.createRoot(
 );
 root.render(
   <React.StrictMode>
-    <ApolloProvider client={client}>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </ApolloProvider>
+    <MantineProvider>
+      <ApolloProvider client={client}>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </ApolloProvider>
+    </MantineProvider>
   </React.StrictMode>
 );

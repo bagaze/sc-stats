@@ -1,36 +1,29 @@
-import {
-  Header as MTHeader,
-  MediaQuery,
-  Text,
-  Burger,
-  Group,
-} from "@mantine/core";
+import { AppShell, Text, Burger, Group } from "@mantine/core";
 import { Link } from "react-router";
 import FilmIcon from "../img/film.svg?react";
 
 function Header({ navbarOpened, setNavbarOpened }: Props) {
   return (
-    <MTHeader height={70} p="md">
-      <div style={{ display: "flex", alignItems: "center", height: "100%" }}>
-        <MediaQuery largerThan="sm" styles={{ display: "none" }}>
-          <Burger
-            opened={navbarOpened}
-            onClick={() => setNavbarOpened((o) => !o)}
-            size="sm"
-            mr="xl"
-          />
-        </MediaQuery>
+    <AppShell.Header p="md">
+      <Group h="100%" gap={0} wrap="nowrap">
+        <Burger
+          opened={navbarOpened}
+          onClick={() => setNavbarOpened((o) => !o)}
+          hiddenFrom="sm"
+          size="sm"
+          mr="xl"
+        />
 
         <Link to="/" onClick={() => setNavbarOpened(() => false)}>
-          <Group spacing="sm">
+          <Group gap="sm">
             <FilmIcon width="3rem" />
-            <Text size="xl" weight="bold">
+            <Text size="xl" fw="bold">
               SC Stats
             </Text>
           </Group>
         </Link>
-      </div>
-    </MTHeader>
+      </Group>
+    </AppShell.Header>
   );
 }
 
